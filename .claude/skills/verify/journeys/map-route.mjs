@@ -29,6 +29,7 @@ export default async function(t){
       await page.evaluate(i => PINS[i].openPopup(), i);
       return page.locator('.leaflet-popup-content .pop-links a', {hasText:'住宿'}).last().getAttribute('href');
     };
+    const booked = await page.evaluate(() => DAYS.map(d => d.stay?.name || null));
     const u = new URL(await stayHref(0));
     t.eq(u.hostname, 'www.booking.com', 'goes to Booking');
     const [m, d] = days[0].date.match(/\d+/g).map(Number);
@@ -38,6 +39,11 @@ export default async function(t){
     t.check(u.searchParams.get('nflt')?.startsWith('price=TWD-'), 'price filter', u.searchParams.get('nflt'));
     const at = await page.evaluate(() => DAYS.slice(0, -1).map(d => d.spots.at(-1)));
     for(const [i, s] of at.entries()){
+      if(booked[i]){
+        const b = new URL(await stayHref(i));
+        t.eq(b.searchParams.get('query'), `${booked[i]}, Iceland`, `night ${i+1} links to the booked stay`);
+        continue;
+      }
       const stay = new URL(await stayHref(i));
       t.eq(stay.searchParams.get('ss'), `${s.name}, Iceland`, `night ${i+1} centres on ${s.name}`);
     }
@@ -46,6 +52,12 @@ export default async function(t){
       const g = await page.locator('.leaflet-popup-content .pop-links a', {hasText:label}).last().getAttribute('href');
       t.check(g.startsWith('https://www.google.com/maps/search/'), `${label} stays on Google`);
     }
+  });
+
+  await t.step('booked stays show in the day list and on the map', async () => {
+    const stays = await page.evaluate(() => DAYS.flatMap(d => d.stay ? [d.stay.name] : []));
+    t.eq(await page.locator('#dayList .stay-row').count(), stays.length, 'one row per booked night');
+    t.eq(await page.locator('.stay-pin').count(), new Set(stays).size, 'one pin per booked place');
   });
 
   await t.step('roads arrive from OSRM and replace the straight lines', async () => {
@@ -70,7 +82,7 @@ export default async function(t){
     const pop = page.locator('.leaflet-popup-content');
     await pop.waitFor({state:'visible'});
     t.eq(await pop.locator('.pop-h').innerText(), spot.name, 'popup names the spot');
-    t.check(/距上一站 .* 油費\$/.test(await pop.locator('.pop-fuel').innerText()), 'fuel line', await pop.locator('.pop-fuel').innerText());
+    t.check(/距(上一站|住宿) .* 油費\$/.test(await pop.locator('.pop-fuel').innerText()), 'fuel line', await pop.locator('.pop-fuel').innerText());
   });
 
   await t.step('路線 hides the lines, keeps the pins', async () => {

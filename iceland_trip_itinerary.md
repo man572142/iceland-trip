@@ -37,7 +37,9 @@
 - Ytri-Tunga 海豹灘（海豹最佳期是 6–8 月的退潮時段，5 月初數量沒有資料）
 - Búðakirkja 黑教堂
 
-全天約 260 公里、淨車程 4.1 小時。附近還有：Gerðuberg、Rauðfeldsgjá、Víðgelmir。
+住宿：Stöð Guesthouse and apartments（Grundarfjörður）。
+
+全天約 289 公里、淨車程 4.7 小時。附近還有：Gerðuberg、Rauðfeldsgjá、Víðgelmir。
 
 ---
 
@@ -56,11 +58,13 @@
 - Kirkjufell & Kirkjufellsfoss
 - Stykkishólmur 小鎮
 
-全天約 207 公里、淨車程 3.2 小時。附近還有：Glaumbær（5/20 前只有平日開，5/2 是週日）、Eiríksstaðir。
+住宿：Stöð Guesthouse and apartments（Grundarfjörður）。
+
+全天約 208 公里、淨車程 3.3 小時。
 
 ---
 
-# Day 4｜5/3（一）海豹中心 + Vatnsnes → Víðimýrarkirkja + Akureyri
+# Day 4｜5/3（一）海豹中心 + Vatnsnes → Víðimýrarkirkja
 
 經 Búðardalur 接 1 號公路：
 
@@ -76,16 +80,18 @@
 沿 1 號公路往東：
 
 - Víðimýrarkirkja 草皮教堂（1 號公路旁只多約 2 公里，Varmahlíð 附近；5 月上旬可能未開）
-- Akureyri 市中心（步行逛完；愛心紅綠燈、Akureyrarkirkja 教堂、Hafnarstræti 主街）
 
-全天約 372 公里、淨車程 5.8 小時。附近還有：Lystigarðurinn（植物要到 5 月底以後才長起來）、Húsavík（不搭賞鯨船，從 Goðafoss 繞過去多約 52 公里、0.8 小時）。
+住宿：Karuna Guesthouse（Sauðárkrókur 南邊）。
+
+全天約 374 公里、淨車程 5.8 小時。附近還有：Glaumbær（離住宿約 4 公里，5/20 前只有平日 10:00–16:00）、Eiríksstaðir。
 
 ---
 
-# Day 5｜5/4（二）Goðafoss → Lake Mývatn 環湖 → 溫泉
+# Day 5｜5/4（二）Akureyri → Goðafoss → Lake Mývatn 環湖 → 溫泉
 
 沿 1 號公路往東：
 
+- Akureyri 市中心（步行逛完；愛心紅綠燈、Akureyrarkirkja 教堂、Hafnarstræti 主街）
 - Goðafoss
 
 繞米湖一圈，泡溫泉：
@@ -100,7 +106,9 @@
 
 - Mývatn Nature Baths（官網已改名 Earth Lagoon Mývatn，標示 12:00–22:00，依季節調整；已定案要去，出發前線上訂時段）
 
-全天約 114 公里、淨車程 2.3 小時。附近還有：Lofthellir、Sigurgeir's Bird Museum（5 月只開 14:00–16:00，可去可不去）。
+住宿：Miðhvammur Farm Stay（Aðaldalur）。
+
+全天約 271 公里、淨車程 4.6 小時。附近還有：Lofthellir、Sigurgeir's Bird Museum（5 月只開 14:00–16:00，可去可不去）、Lystigarðurinn（植物要到 5 月底以後才長起來）。
 
 ---
 
@@ -116,7 +124,9 @@
 - Ásbyrgi 馬蹄形峽谷（從 Dettifoss 沿 862 號往北來回約 77 公里、約 1.2 小時車程加 1 小時停留）
 - Dettifoss ＋ Selfoss（西岸，沿步道往上游走約 30 分鐘）
 
-全天約 173 公里、淨車程 3.0 小時；不去 Ásbyrgi 少約 67 公里、約 1.0 小時；不去 Víti 少約 18 公里、約 0.3 小時。
+住宿：Miðhvammur Farm Stay（Aðaldalur）。
+
+全天約 260 公里、淨車程 4.3 小時；不去 Ásbyrgi 少約 67 公里、約 1.0 小時；不去 Víti 少約 18 公里、約 0.3 小時。附近還有：Húsavík（離住宿約 28 公里）。
 
 ---
 
@@ -144,7 +154,7 @@ Seyðisfjörður 與 Hafnarhólmi 都是原路進出。5/6 是耶穌升天日（
 
 - Hafnarhólmi 海鸚棲地（Borgarfjörður eystri）—— 18:00–22:00 最活躍，到 Egilsstaðir 單程約 1 小時
 
-全天約 431 公里、淨車程 6.5 小時。附近還有：Klifbrekkufossar。
+全天約 501 公里、淨車程 7.6 小時。附近還有：Klifbrekkufossar。
 
 ---
 
@@ -216,7 +226,9 @@ Seyðisfjörður 與 Hafnarhólmi 都是原路進出。5/6 是耶穌升天日（
 
 - Sólheimajökull 冰川嚮導健行（2–3 小時，需事先預約）
 
-全天約 87 公里、淨車程 1.5 小時。附近還有：Sólheimasandur DC-3（來回步行 2–3 小時）。
+住宿：Hamar - Puffin Cottages & Rooms（Hvolsvöllur）。
+
+全天約 144 公里、淨車程 2.4 小時。附近還有：Sólheimasandur DC-3（來回步行 2–3 小時）。
 
 ---
 
@@ -231,7 +243,7 @@ Seyðisfjörður 與 Hafnarhólmi 都是原路進出。5/6 是耶穌升天日（
 
 - Eldhestar 冰島馬騎乘（Hveragerði 旁，1 小時行程官網每天 13:30、14:45，需預約；備案 Íshestar、Safarihestar、Hestasport）
 
-全天約 135 公里、淨車程 2.2 小時；08:00 出發、午餐約 45 分鐘，才趕得上 14:45 那團。附近還有：Raufarhólshellir、Stokkseyri。
+全天約 183 公里、淨車程 3.1 小時；07:30 出發、午餐約 45 分鐘，才趕得上 14:45 那團。附近還有：Raufarhólshellir、Stokkseyri。
 
 ---
 

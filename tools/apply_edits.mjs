@@ -4,7 +4,7 @@
 
    - 受影響那幾天的 DAYS spots 照 Issue JSON 的順序重排
    - 新景點用 Issue 帶來的座標與類型建一個最小景點物件：desc 留空（網頁改顯示維基百科摘要）、dwell 依類型預設
-   - km／drive：原數字加上 OSRM 的路線差（當天路線全額 + 前後兩段啟程車程各一半，住處假設在中點）
+   - km／drive：原數字加上 OSRM 的路線差（當天路線全額；前後兩段啟程車程：有訂住宿（stay）算住宿那段全額，沒有就各一半）
    - 排進行程的地點從各天的 nearby 拿掉（nearby 只列沒排的，檢查會擋）
    - 寫不出來的（介紹、中文名、提到舊景點的 note）列成待補，交給後面的 Claude Code 步驟
    - 這次變更弄過期的候選池結論只列在報告裡，不擋流程
@@ -124,15 +124,18 @@ const dayPts = sp => sp.flatMap(s => [...(s.v.via || []), [s.v.lat, s.v.lng]]);
 const endPt = s => [s.v.lat, s.v.lng];
 const sig = pts => pts.map(p => p.join(',')).join(';');
 
+const stayPt = i => days[i]?.stay && [days[i].stay.lat, days[i].stay.lng];
+
 async function legDelta(oldDays, newDays, i){
+  const prevStay = stayPt(i - 1), stay = stayPt(i);
   const parts = d => ({
     day:dayPts(d[i]),
-    before:i > 0 ? [endPt(d[i-1].at(-1)), endPt(d[i][0])] : [],   // 兩天之間的虛線段，網頁也不套 via
-    after:d[i+1] ? [endPt(d[i].at(-1)), endPt(d[i+1][0])] : []
+    before:i > 0 ? [prevStay || endPt(d[i-1].at(-1)), endPt(d[i][0])] : [],   // 兩天之間的虛線段，網頁也不套 via
+    after:d[i+1] ? [endPt(d[i].at(-1)), stay || endPt(d[i+1][0])] : []
   });
   const a = parts(oldDays), b = parts(newDays);
   let km = 0, h = 0;
-  for(const [k, w] of [['day', 1], ['before', .5], ['after', .5]]){
+  for(const [k, w] of [['day', 1], ['before', prevStay ? 1 : .5], ['after', stay ? 1 : .5]]){
     if(sig(a[k]) === sig(b[k])) continue;
     const [x, y] = [await route(a[k]), await route(b[k])];
     km += w * (y.km - x.km);
@@ -188,7 +191,7 @@ fs.writeFileSync(path.join(outDir, 'report.md'), `已照清單改好 \`public/in
 **變更**
 ${[...changes.map(c => c.text), ...leftNearby].map(x => `- ${x}`).join('\n')}
 
-**車程與里程**（原數字加上 OSRM 算出的路線差；前後兩段啟程車程各算一半）
+**車程與里程**（原數字加上 OSRM 算出的路線差；前後兩段啟程車程：有訂住宿算全額，否則各一半）
 ${kmRows.join('\n') || '- 沒有變動'}
 
 **待補**

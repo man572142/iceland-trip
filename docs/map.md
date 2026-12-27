@@ -9,7 +9,7 @@ and opens that spot's popup, so the whole route stays on screen. If Leaflet neve
 placeholder message stays. Google Maps appears only as outbound links.
 
 The route lives here because a `maps/dir/` URL caps at 10 stops: one coloured polyline per day,
-a dashed segment for each departure drive (previous day's last stop to this day's first stop, driven that morning, so in this day's colour), a numbered pin at every day's last stop.
+a dashed segment for each departure drive (previous day's last stop to this day's first stop, driven that morning, so in this day's colour), a numbered pin at every day's last stop. A booked night (`stay`) splits that segment at the lodging, which gets its own square pin.
 
 - Lines sit in their own layer group, so 「路線」 hides them and keeps the pins.
 - With no spot selected the right panel shows the empty prompt and the map fits the whole trip
@@ -63,8 +63,9 @@ If every image fails to load, the gallery shows the no-photo message instead of 
 
 ## Stay links
 
-Every map popup carries 住宿／加油／超市 links centred on that spot; the day's last-stop pin is
-the one to use for finding a bed.
+Every map popup carries 住宿／加油／超市 links centred on that spot; on an unbooked night the day's
+last-stop pin is the one to use for finding a bed. On a booked night (`stay`), 住宿 opens the booked
+place on Google Maps.
 住宿 goes to Booking.com, because a Google Maps search URL can't carry dates or party size:
 `stayUrl()` fills check-in, check-out, coordinates and a price cap from `TRIP_YEAR`, `GUESTS` and
 `STAY_MAX`. The last day has no night (red-eye flight) and falls back to Google, as 加油／超市

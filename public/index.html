@@ -351,6 +351,18 @@
   .bar .b-drive{background:var(--glacier);opacity:.75}
   .bar .b-dwell{background:var(--aurora);opacity:.8}
 
+  /* 已訂住宿：day.stay，接在當天最後一站後面 */
+  .stay-row{
+    display:flex;align-items:center;gap:8px;margin:4px 0 0 10px;padding:7px 10px;
+    font-size:var(--t-sm);color:var(--text-2);text-decoration:none;
+    border:1px solid var(--line);border-radius:var(--r-sm);transition:background .16s;
+  }
+  .stay-row:hover{background:var(--surface-3)}
+  .stay-row:focus-visible{outline:2px solid var(--aurora-hi);outline-offset:-2px}
+  .stay-row .ico{--ico:14px;flex:none}
+  .stay-label{color:var(--text-4);font-size:var(--t-xs);flex:none}
+  body.filtering .stay-row,body.searching .stay-row{display:none}
+
   /* 附近還有：day 的 nearby。比 .budget 與景點都輕，文字對齊景點名稱 */
   .near-toggle{
     display:inline-flex;align-items:center;gap:4px;
@@ -740,6 +752,12 @@
     color:var(--on-aurora);border:1.5px solid rgba(7,10,15,.85);
     box-shadow:0 1px 4px rgba(0,0,0,.6);
   }
+  .stay-pin{
+    display:grid;place-items:center;width:22px;height:22px;border-radius:5px;
+    background:var(--surface-2);color:#fff;border:2px solid #fff;
+    box-shadow:0 1px 4px rgba(0,0,0,.6);
+  }
+  .stay-pin .ico{--ico:13px}
   .leaflet-popup-content-wrapper,.leaflet-popup-tip{
     background:rgba(17,25,37,.48);color:var(--text-2);
     border:1px solid rgba(90,115,150,.45);box-shadow:var(--shadow-2);
@@ -837,6 +855,7 @@
 
 <svg class="sprite" aria-hidden="true" focusable="false"><defs>
   <symbol id="i-plane" viewBox="0 0 24 24"><path d="M10.5 3.6a1.5 1.5 0 0 1 3 0v6.3l7.5 4.3v2.3l-7.5-2.3v3.9l2.5 1.9V22l-4-1.1-4 1.1v-1.9l2.5-1.9v-3.9L3 16.5v-2.3l7.5-4.3z"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="m3.5 11 8.5-7 8.5 7"/><path d="M6 9.5V20h12V9.5"/></symbol>
   <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="m9.5 5.5 7 6.5-7 6.5"/></symbol>
   <symbol id="i-chev-d" viewBox="0 0 24 24"><path d="m5.5 9 6.5 7 6.5-7"/></symbol>
   <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="m14.5 5.5-7 6.5 7 6.5"/></symbol>
@@ -979,8 +998,9 @@ const DAYS = [
     ]
   },
   {
-    n:2, title:"Hraunfossar + Grábrók → Snæfellsnes 南岸", date:"5/1（六）", km:260, drive:4.1,
+    n:2, title:"Hraunfossar + Grábrók → Snæfellsnes 南岸", date:"5/1（六）", km:289, drive:4.7,
     note:"從雷克雅維克出發，約 2 小時（134 公里）到第一站 Hraunfossar。上午走內陸的熔岩瀑布與火山口，下午轉到 Snæfellsnes 南岸，看海豹灘與熔岩原上的黑教堂。",
+    stay:{name:"Stöð Guesthouse and apartments", lat:64.92735, lng:-23.26119},
     spots:[
       {name:"Hraunfossar & Barnafoss", zh:"熔岩瀑布與巴納瀑布", via:[[64.5383,-21.9206]], wd:"Q427971", lat:64.70279, lng:-20.97985, z:15,
        q:"Hraunfossar waterfall Iceland", type:"waterfall",
@@ -1018,8 +1038,9 @@ const DAYS = [
     ]
   },
   {
-    n:3, title:"Snæfellsnes 西端 → 北岸 → Stykkishólmur", date:"5/2（日）", km:207, drive:3.2,
-    note:"從 Búðakirkja 出發，約 20 分鐘（20 公里）到第一站 Arnarstapi。先走完半島西端的海崖、玄武岩塔、熔岩洞、黑沙灘與火山口，再到北岸的孤峰 Kirkjufell 和港鎮 Stykkishólmur。",
+    n:3, title:"Snæfellsnes 西端 → 北岸 → Stykkishólmur", date:"5/2（日）", km:208, drive:3.3,
+    note:"從 Stöð Guesthouse 出發，約 50 分鐘（53 公里）到第一站 Arnarstapi。先走完半島西端的海崖、玄武岩塔、熔岩洞、黑沙灘與火山口，再到北岸的孤峰 Kirkjufell 和港鎮 Stykkishólmur。",
+    stay:{name:"Stöð Guesthouse and apartments", lat:64.92735, lng:-23.26119},
     spots:[
       {name:"Arnarstapi", zh:"阿爾納斯塔皮", lat:64.7710, lng:-23.6260, z:15,
        q:"Arnarstapi", type:"coast",
@@ -1057,17 +1078,12 @@ const DAYS = [
        desc:"半島北岸最大的港口小鎮，彩色木屋沿港灣排開。走過堤道上 Súgandisey 島的燈塔，可以俯瞰整個 Breiðafjörður 的無數小島，據說多到數不完；鎮上的 Norska húsið 是冰島最早的兩層木造民宅之一。",
        dwell:50, walk:"上燈塔小島有階梯，來回 20 分鐘", fee:"免費",
        may:"全年"}
-    ],
-    nearby:[
-      {name:"Glaumbær", zh:"格勞姆拜草皮屋民俗館", wd:"Q1530105", lat:65.6108, lng:-19.5046, type:"culture",
-       why:"官網：5/20 前只有平日 10:00–16:00 開放，週日只能看外觀"},
-      {name:"Eiríksstaðir", zh:"紅髮埃里克故居", wd:"Q10480451", lat:65.05919, lng:-21.54114, type:"culture",
-       why:"從 Búðardalur 進 Haukadalur 來回約 45–60 分鐘，官網未列週日開放時段"}
     ]
   },
   {
-    n:4, title:"海豹中心 + Vatnsnes → Víðimýrarkirkja + Akureyri", date:"5/3（一）", km:372, drive:5.8,
-    note:"從 Stykkishólmur 出發，約 2 小時 30 分（163 公里）到第一站海豹中心。上午繞 Vatnsnes 看海豹點、犀牛石、堡壘與科盧峽谷，下午逛草皮教堂與北部最大城 Akureyri，是車程偏長的一天。",
+    n:4, title:"海豹中心 + Vatnsnes → Víðimýrarkirkja", date:"5/3（一）", km:374, drive:5.8,
+    note:"從 Stöð Guesthouse 出發，約 2 小時 45 分（183 公里）到第一站海豹中心。整天沿 Vatnsnes 看海豹點、犀牛石、堡壘與峽谷，傍晚看草皮教堂，是車程偏長的一天。",
+    stay:{name:"Karuna Guesthouse", lat:65.64076, lng:-19.52676},
     spots:[
       {name:"Icelandic Seal Center", zh:"冰島海豹中心", lat:65.39535, lng:-20.94777, z:16,
        q:"Phoca vitulina Hvammstangi", type:"wildlife",
@@ -1103,7 +1119,20 @@ const DAYS = [
        q:"Vidimyrarkirkja turf church", type:"culture",
        desc:"1834 年建成的草皮教堂，冰島僅存幾座之一。厚草牆包著木構、屋頂長草，內部的長凳與講道壇是 17–18 世紀的原件，是少數還能走進去看內裝的草皮教堂。",
        dwell:25, detour:"在 1 號公路旁，只多約 2 km", fee:"成人約 ISK 1,500",
-       may:"5 月上旬可能尚未進入夏季開放時段，出發前查（國家博物館管理）"},
+       may:"5 月上旬可能尚未進入夏季開放時段，出發前查（國家博物館管理）"}
+    ],
+    nearby:[
+      {name:"Glaumbær", zh:"格勞姆拜草皮屋民俗館", wd:"Q1530105", lat:65.6108, lng:-19.5046, type:"culture",
+       why:"官網 5/20 前只有平日 10:00–16:00 開放；離 Karuna Guesthouse 約 4 km，要配合開門時間"},
+      {name:"Eiríksstaðir", zh:"紅髮埃里克故居", wd:"Q10480451", lat:65.05919, lng:-21.54114, type:"culture",
+       why:"從 Búðardalur 進 Haukadalur 來回約 45–60 分鐘"}
+    ]
+  },
+  {
+    n:5, title:"Akureyri → Goðafoss → 米湖環線 → 溫泉", date:"5/4（二）", km:271, drive:4.6,
+    note:"從 Karuna Guesthouse 出發，約 1 小時 30 分（106 公里）到第一站 Akureyri。先逛北部最大城，再看瀑布與米湖周邊的火山地形，傍晚泡溫泉；合計超過 13 小時，要取捨。",
+    stay:{name:"Miðhvammur Farm Stay", lat:65.8458, lng:-17.35341},
+    spots:[
       {name:"Akureyri", zh:"阿克雷里", kind:"city", wd:"Q29042", lat:65.68353, lng:-18.0878, z:15,
        q:"Akureyri Iceland town", type:"town",
        desc:"冰島北部最大城，位於 Eyjafjörður 峽灣內側，市中心可步行逛完。",
@@ -1113,19 +1142,7 @@ const DAYS = [
          {t:"Hafnarstræti", d:"市中心主街，有咖啡店與在地商店", min:60}
        ],
        dwell:120, walk:"市中心平路，教堂前有石階",
-       may:"市區全年可逛；Hof 內的遊客中心 4/1–5/31 每天 09:00–14:00（以 2025–26 冬季表為準，查 visitakureyri.is）。教堂內部 5 月上旬多半不開，外觀與石階隨時可看"}
-    ],
-    nearby:[
-      {name:"Lystigarðurinn", zh:"阿克雷里植物園", wd:"Q894637", lat:65.6751, lng:-18.0934, type:"view",
-       why:"全年免費開放，但植物要到 5 月底以後才長起來"},
-      {name:"Húsavík", zh:"胡薩維克", wd:"Q219417", lat:66.04389, lng:-17.34167, type:"town",
-       why:"不搭賞鯨船只逛鎮上與鯨魚博物館；從 Goðafoss 繞過去再接 87 號到米湖多約 52 km、0.8 小時車程"}
-    ]
-  },
-  {
-    n:5, title:"Goðafoss → Lake Mývatn 環湖 → 溫泉", date:"5/4（二）", km:114, drive:2.3,
-    note:"從 Akureyri 出發，約 35 分鐘（35 公里）到第一站 Goðafoss。看完馬蹄形的瀑布後，全天在米湖周邊：熔岩洞穴、火山口、熔岩迷宮與偽火山口，傍晚泡溫泉。",
-    spots:[
+       may:"市區全年可逛；Hof 內的遊客中心 4/1–5/31 每天 09:00–14:00（以 2025–26 冬季表為準，查 visitakureyri.is）。教堂內部 5 月上旬多半不開，外觀與石階隨時可看"},
       {name:"Goðafoss", zh:"眾神瀑布", lat:65.6828, lng:-17.5500, z:15,
        q:"Godafoss", type:"waterfall",
        desc:"寬 30 公尺的馬蹄形瀑布，就在 1 號公路旁。西元 1000 年冰島議會決定改信基督教後，法律宣講者 Þorgeir 把自家的舊神像丟進這座瀑布，名字因此叫「眾神瀑布」。兩岸都有步道，換一邊看形狀差很多。",
@@ -1167,12 +1184,15 @@ const DAYS = [
       {name:"Lofthellir", zh:"Lofthellir 熔岩洞", wd:"Q1867906", lat:65.55507, lng:-16.72208, type:"volcanic",
        why:"只能預約導覽，車程約 45 分鐘再加洞內約 2.5 小時；這幾天的班表查不到"},
       {name:"Sigurgeir's Bird Museum", zh:"西古爾蓋爾鳥類博物館", wd:"Q16424473", lat:65.62882, lng:-16.995, type:"wildlife",
-       why:"官網 5 月每天只開 14:00–16:00，要配合時間才進得去；可去可不去，當天自行調配"}
+       why:"官網 5 月每天只開 14:00–16:00，要配合時間才進得去；可去可不去，當天自行調配"},
+      {name:"Lystigarðurinn", zh:"阿克雷里植物園", wd:"Q894637", lat:65.6751, lng:-18.0934, type:"view",
+       why:"全年免費開放，但植物要到 5 月底以後才長起來"}
     ]
   },
   {
-    n:6, title:"Hverir + Víti → Ásbyrgi + Dettifoss", date:"5/5（三）", km:173, drive:3.0,
-    note:"從米湖溫泉出發，約 20 分鐘（7 公里）到第一站 Hverir。上午看米湖東側的地熱區與 Krafla 的火山口，再北上看馬蹄形峽谷 Ásbyrgi 與歐洲水量最大的 Dettifoss。",
+    n:6, title:"Hverir + Víti → Ásbyrgi + Dettifoss", date:"5/5（三）", km:260, drive:4.3,
+    note:"從 Miðhvammur Farm Stay 出發，約 50 分鐘（42 公里）到第一站 Hverir。上午看米湖東側的地熱區與 Krafla 的火山口，再北上看馬蹄形峽谷 Ásbyrgi 與歐洲水量最大的 Dettifoss。",
+    stay:{name:"Miðhvammur Farm Stay", lat:65.8458, lng:-17.35341},
     spots:[
       {name:"Hverir (Hverarönd) & Námafjall", zh:"赫維爾地熱區 ＋ 納馬菲亞山", lat:65.6404, lng:-16.8093, z:16,
        q:"Hverir Namafjall", type:"geothermal",
@@ -1200,11 +1220,15 @@ const DAYS = [
        dwell:85, walk:"西岸停車場到 Dettifoss 觀景台來回約 1.5 km，碎石平路；續往上游到 Selfoss 再加約 30 分鐘，碎石與岩面", fee:"免費",
        may:"西岸 862 號公路已鋪柏油，官方說 1 月到 3、4 月沒有冬季服務，也可能臨時封閉，查 road.is。東岸 864 號是礫石路，通常 5 月底才開；融雪期步道濕滑",
        detour:"從 1 號公路轉進來單程 28 km，原路折返"}
+    ],
+    nearby:[
+      {name:"Húsavík", zh:"胡薩維克", wd:"Q219417", lat:66.04389, lng:-17.34167, type:"town",
+       why:"不搭賞鯨船只逛鎮上與鯨魚博物館；離 Miðhvammur 約 28 km、單程約 25 分鐘"}
     ]
   },
   {
-    n:7, title:"Stuðlagil + Hengifoss + Seyðisfjörður + Hafnarhólmi 傍晚海鸚", date:"5/6（四）", km:431, drive:6.5,
-    note:"從 Dettifoss 出發，約 1 小時（69 公里）到第一站 Möðrudalur。穿過內陸高地到柱狀玄武岩夾著河水的 Stuðlagil，再看紅黑橫紋的 Hengifoss 與峽灣底的彩色小鎮，傍晚留給 Hafnarhólmi 的海鸚，22:00 前都看得到。5/6 是耶穌升天日，店家時段未確認。",
+    n:7, title:"Stuðlagil + Hengifoss + Seyðisfjörður + Hafnarhólmi 傍晚海鸚", date:"5/6（四）", km:501, drive:7.6,
+    note:"從 Miðhvammur Farm Stay 出發，約 1 小時 30 分（104 公里）到第一站 Möðrudalur。穿過內陸高地看 Stuðlagil、Hengifoss 與峽灣小鎮，傍晚看 Hafnarhólmi 的海鸚（22:00 前）。5/6 是耶穌升天日，店家時段未確認。",
     spots:[
       {name:"Möðrudalur", zh:"默茲呂達魯爾", kind:"city", lat:65.3746, lng:-15.8813, z:13,
        q:"Modrudalur Iceland", type:"town",
@@ -1366,8 +1390,9 @@ const DAYS = [
     ]
   },
   {
-    n:12, title:"黑沙灘 + Dyrhólaey → Sólheimajökull 冰川健行", date:"5/11（二）", km:87, drive:1.5,
+    n:12, title:"黑沙灘 + Dyrhólaey → Sólheimajökull 冰川健行", date:"5/11（二）", km:144, drive:2.4,
     note:"從 Eldhraun 出發，約 1 小時（74 公里）到第一站 Reynisfjara。黑沙灘、海岬加冰川健行，健行時段決定前兩站能停多久；Vík 在路上可補給，不排停留。",
+    stay:{name:"Hamar - Puffin Cottages & Rooms", lat:63.62875, lng:-20.32525},
     spots:[
       {name:"Reynisfjara Black Sand Beach", zh:"雷尼斯黑沙灘", lat:63.4058, lng:-19.0448, z:15,
        q:"Reynisfjara", type:"coast",
@@ -1392,8 +1417,8 @@ const DAYS = [
     ]
   },
   {
-    n:13, title:"Skógar → 南岸瀑布 → Eldhestar 騎馬", date:"5/12（三）", km:135, drive:2.2,
-    note:"從 Sólheimajökull 出發，約 15 分鐘（12 公里）到第一站 Kvernufoss。上午是南岸瀑布，其中兩座能走到水簾後方；下午騎冰島馬，08:00 出發、午餐約 45 分鐘，才趕得上 14:45 那團。",
+    n:13, title:"Skógar → 南岸瀑布 → Eldhestar 騎馬", date:"5/12（三）", km:183, drive:3.1,
+    note:"從 Hamar 出發，約 55 分鐘（54 公里）到第一站 Kvernufoss。上午是南岸瀑布，其中兩座能走到水簾後方；下午騎冰島馬，07:30 出發、午餐約 45 分鐘，才趕得上 14:45 那團。",
     spots:[
       {name:"Kvernufoss", zh:"克維努瀑布", lat:63.5289, lng:-19.4805, z:17,
        q:"Kvernufoss", type:"waterfall",
@@ -1732,6 +1757,14 @@ const esc = str => String(str).replace(/[&<>"']/g, c =>
   ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 // 排進草稿的地點就不算「附近還有」，要等 POOL 有它才判斷得出來
+const stayMapUrl = st =>
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${st.name}, Iceland`)}`;
+function stayHtml(day){
+  if(!day.stay) return '';
+  return `<a class="stay-row" href="${stayMapUrl(day.stay)}" target="_blank" rel="noopener">${icon('i-home')}
+    <span class="stay-label">住宿</span><span>${esc(day.stay.name)}</span></a>`;
+}
+
 function nearbyHtml(day){
   const near = (day.nearby || []).filter(n => !PLANNED.has(POOL.get(n.wd)?.spot));
   if(!near.length) return '';
@@ -1773,6 +1806,7 @@ function renderDay(day){
         <p class="day-note">${day.note}</p>
         ${day.km ? budgetHtml(day) : ''}
         <ul class="day-spots"></ul>
+        ${stayHtml(day)}
         ${nearbyHtml(day)}
       </div></div>
     </div>`;
@@ -2070,8 +2104,12 @@ function segments(){
     if(pts.length > 1) out.push({key:'day'+i, i, gap:false, pts, stops});
     const next = DAYS[i+1];
     if(next){
-      const a = endOf(day), b = next.spots[0];
-      out.push({key:'gap'+i, i, gap:true,
+      const st = day.stay, a = st || endOf(day), b = next.spots[0];
+      if(st){
+        const e = endOf(day);
+        out.push({key:'in'+i, i, gap:true, to:st, pts:[[e.lng, e.lat], [st.lng, st.lat]]});
+      }
+      out.push({key:'gap'+i, i, gap:true, from:st ? '住宿' : '',
         pts:[[a.lng, a.lat], ...(b.via || []).map(([la, ln]) => [ln, la]), [b.lng, b.lat]]});
     }
   });
@@ -2114,7 +2152,7 @@ function applyRoad(seg, d){
     }
     return;
   }
-  LEG_KM.set(DAYS[seg.i+1].spots[0], {km:d.km, min:d.min, f:!!d.f.length});
+  LEG_KM.set(seg.to || DAYS[seg.i+1].spots[0], {km:d.km, min:d.min, f:!!d.f.length, from:seg.from});
 }
 
 let routeGen = 0;   // 每次重畫 +1；舊一輪還在跑的查詢看到編號變了就收手
@@ -2164,6 +2202,8 @@ const stayUrl = (s, night) => {
   return `https://www.booking.com/searchresults.html?${q}`;
 };
 const nearLinks = (s, z, night) => NEAR.map(([t,q]) => {
+  const booked = q === 'accommodation' && DAYS[night]?.stay;
+  if(booked) return `<a href="${stayMapUrl(booked)}" target="_blank" rel="noopener" title="已訂：${esc(booked.name)}">${t}</a>`;
   const stay = q === 'accommodation' && night != null && DAYS[night+1];
   return stay
     ? `<a href="${stayUrl(s, night)}" target="_blank" rel="noopener" title="Booking.com · ${isoDate(DAYS[night].date)} 入住 · ${GUESTS} 位成人 · 每晚上限 NT$${STAY_MAX.toLocaleString()}">${t}</a>`
@@ -2213,13 +2253,34 @@ function fuelLine(s){
   if(!r) return '';
   const L = r.km * CAR_L100 / 100;
   const nt = Math.round(L * FUEL_ISK * ISK_TWD / 10) * 10;
-  return `<span class="pop-fuel">距上一站 ${Math.round(r.km)} km · 約 ${hrs(r.min/60)} · 油費$${nt.toLocaleString()}${r.f ? ' · 路線僅供參考' : ''}</span>`;
+  return `<span class="pop-fuel">距${r.from || '上一站'} ${Math.round(r.km)} km · 約 ${hrs(r.min/60)} · 油費$${nt.toLocaleString()}${r.f ? ' · 路線僅供參考' : ''}</span>`;
 }
 
 function spotPopup(s, night){
   return `<span class="pop-h">${esc(s.name)}</span>
     <span class="pop-zh">${esc(s.zh)}</span>${fuelLine(s)}
     <span class="pop-links">${nearLinks(s, 12, night)}</span>`;
+}
+
+// 連住幾晚只畫一個圖釘
+function drawStays(){
+  const stays = new Map();
+  DAYS.forEach((day, i)=>{
+    if(!day.stay) return;
+    const x = stays.get(day.stay.name) || {st:day.stay, nights:[], i};
+    x.nights.push(mmdd(day.date));
+    stays.set(day.stay.name, x);
+  });
+  stays.forEach(({st, nights, i})=>{
+    MARKERS.set(st, L.marker([st.lat, st.lng], {
+      zIndexOffset:500,
+      title:`住宿 ${st.name}`,
+      icon:L.divIcon({className:'', iconSize:[22,22], iconAnchor:[11,11],
+        html:`<span class="stay-pin">${icon('i-home')}</span>`})
+    }).addTo(rmap).bindPopup(`<span class="pop-h">${esc(st.name)}</span>
+      <span class="pop-zh">住宿 · ${nights.join('、')} 晚</span>
+      <span class="pop-links">${nearLinks(st, 12, i)}</span>`));
+  });
 }
 
 function fitAll(){
@@ -2266,11 +2327,12 @@ function drawRoute(fit = true){
     if(line.length > 1) LINES['day'+i] =
       L.polyline(line, {color:c, weight:3.5, opacity:.95}).addTo(routeLines);
 
-    // 虛線 = 隔天早上的啟程車程，所以用隔天的顏色
-    const next = DAYS[i+1];
-    if(next) LINES['gap'+i] =
-      L.polyline([[end.lat, end.lng], [next.spots[0].lat, next.spots[0].lng]],
-        {color:dayColor(i+1), weight:2, opacity:.55, dashArray:'4 7'}).addTo(routeLines);
+    // 虛線 = 啟程車程，用抵達那天的顏色。有訂住宿就分兩段：當晚回住宿（當天色）、隔天出發（隔天色）
+    const next = DAYS[i+1], st = day.stay;
+    const dash = (a, b, color) => L.polyline([[a.lat, a.lng], [b.lat, b.lng]],
+      {color, weight:2, opacity:.55, dashArray:'4 7'}).addTo(routeLines);
+    if(st){ allPts.push([st.lat, st.lng]); if(next) LINES['in'+i] = dash(end, st, c); }
+    if(next) LINES['gap'+i] = dash(st || end, next.spots[0], dayColor(i+1));
 
     day.spots.forEach(s=>{
       if(s === end) return;
@@ -2287,6 +2349,8 @@ function drawRoute(fit = true){
     }).addTo(rmap).bindPopup(()=>spotPopup(end, i));
     MARKERS.set(end, PINS[i]);
   });
+
+  drawStays();
 
   // 地圖上點一下等於在左側點那個景點；視野留在原處，只開 popup
   MARKERS.forEach((m, s) => m.on('click', ()=>{ if(IDS.has(s)) select(IDS.get(s), true); }));

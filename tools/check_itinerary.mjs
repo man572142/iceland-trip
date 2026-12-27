@@ -17,7 +17,8 @@ days.forEach((d, i) => {
   if(d.n !== i + 1) errs.push(`${where(d)}：n 應為 ${i + 1}`);
   if(!d.spots.length) errs.push(`${where(d)}：沒有任何景點`);
   for(const k of ['title', 'date', 'note']) if(typeof prop(d.node, k)?.value.value !== 'string') errs.push(`${where(d)}：缺 ${k}`);
-  // 住宿由使用者自己找，行程不預設過夜地點
+  // 只有已訂的住宿寫在 stay；title／note 不預設其他過夜地點
+  if(d.stay && !(isText(d.stay.name) && inIceland(d.stay))) errs.push(`${where(d)}：stay 要有 name 與冰島境內的 lat、lng`);
   for(const k of ['title', 'note']) if(/過夜|當晚|晚上住|住在|為基地/.test(prop(d.node, k)?.value.value ?? '')) errs.push(`${where(d)}：${k} 預設了過夜地點`);
   d.spots.forEach(s => {
     const v = s.v;

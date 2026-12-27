@@ -5,7 +5,8 @@ The whole trip sits on one Leaflet map with daily lines and numbered pins; popup
 ## Sub-features
 
 - `map-overview` shows pins at each day's last stop; the right panel starts as the empty prompt.
-- `map-stay` sends 住宿 to Booking with dates, party size and price cap. 加油 and 超市 stay on Google.
+- `map-stay` sends 住宿 to Booking with dates, party size and price cap, or to the booked place on a booked night. 加油 and 超市 stay on Google.
+- `map-booked` shows one list row per booked night and one square pin per booked place.
 - `map-roads` replaces straight lines with road geometry and caches it per segment.
 - `map-fuel` adds the distance and fuel line to a spot's popup.
 - `map-lines` hides lines with `路線` and keeps the pins.
@@ -30,7 +31,7 @@ Preconditions:
 - `driver doctor` has no `WARN` for OSRM or the Leaflet CDN.
 
 - **Default view.** Load `/`. `#info .lead` reads `從左側點選任一景點`, `.day-pin` count equals the day count, and a pin titled `DAY 2 <that day's last stop in the list>` exists.
-- **Stay link.** Open each day's pin popup (`PINS[i].openPopup()`) and read the `住宿` href. It is `www.booking.com` with `checkin` on that day, a later `checkout`, `group_adults` and `nflt=price=TWD-…`, centred on the day's last stop.
+- **Stay link.** Open each day's pin popup (`PINS[i].openPopup()`) and read the `住宿` href. On a booked night (`DAYS[i].stay`) it is a Google Maps search for that place; otherwise it is `www.booking.com` with `checkin` on that day, a later `checkout`, `group_adults` and `nflt=price=TWD-…`, centred on the day's last stop.
 - **Roads.** Wait until `LINES.gap0` has more than two points.
 - **Cache.** Wait for `ROADS_KEY` in `localStorage` to have entries, then reload. No request goes to the OSRM host.
 - **Fuel line.** Open a spot past Day 2. `.leaflet-popup-content .pop-fuel` matches `距上一站 … 油費$`.

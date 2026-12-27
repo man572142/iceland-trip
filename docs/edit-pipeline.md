@@ -48,7 +48,7 @@ Changes are `EDITS` (`[key, day]`, 0 = removed; key = spot name, or Q-id for add
 already matches the deployed data drops itself. Change `EDITS_KEY` whenever a stored draft's day
 numbers would mean something else, so an old draft is never replayed under the new meaning.
 
-km/drive move by the OSRM difference (the day's path in full, the two adjacent departure drives half each),
+km/drive move by the OSRM difference (the day's path in full; each adjacent departure drive in full to or from a `stay`, else half),
 not a full recompute. Until deployed, the page keeps old km/drive on touched days and shows 已修改.
 
 ## The issue

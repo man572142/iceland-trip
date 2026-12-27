@@ -19,7 +19,8 @@ export function load(html = fs.readFileSync(HTML, 'utf8')){
   const days = daysNode.elements.map((d, i) => {
     const spotsNode = prop(d, 'spots').value;
     const nearbyProp = prop(d, 'nearby');
-    return {node:d, i, n:value(prop(d, 'n').value), spotsNode, nearbyProp, nearby:nearbyProp ? value(nearbyProp.value) : [],
+    const stayProp = prop(d, 'stay');
+    return {node:d, i, n:value(prop(d, 'n').value), spotsNode, stay:stayProp ? value(stayProp.value) : null, nearbyProp, nearby:nearbyProp ? value(nearbyProp.value) : [],
       spots:spotsNode.elements.map(sp => ({node:sp, src:js.slice(sp.start, sp.end), v:value(sp)}))};
   });
   // 鍵跟網頁的 keyOf 一樣：名稱，KEF 這種頭尾各一個的補上天數

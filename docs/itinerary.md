@@ -30,7 +30,7 @@ Day 15/16 and Kolaportið's weekend are fixed, so they may name theirs.
 ## Fields
 
 A day has `n`, `title`, `date`, `note`, `km`, `drive` (net driving hours) and `spots[]`. `km`/`drive` equal the `review.html` load table, whose caption
-defines how they are measured. It may also have `nearby`; see [Highlights and nearby](#highlights-and-nearby).
+defines how they are measured. It may also have `stay` (see [Lodging](#lodging)) and `nearby` (see [Highlights and nearby](#highlights-and-nearby)).
 
 A spot needs these, which the checker enforces:
 
@@ -96,11 +96,10 @@ reason. There is no optional tier: a place is either a spot or in `nearby`. Both
 
 Two parts, at most 4 lines in the day list at desktop width (about 110 characters):
 
-1. **How the day starts and the first drive**: from the previous day's last stop to this day's
-   first stop, with time and distance from OSRM（「從雷克雅維克出發，約 2 小時（122 公里）到第一站
-   Hraunfossar」）. That is the day's departure drive. Name its start as a stop,
-   never as where the night is spent ([Lodging](#lodging)). Round time to 5 minutes under an hour,
-   to the quarter hour above it. Day 1 starts from KEF.
+1. **How the day starts and the first drive**: from the previous day's `stay`, or its last stop when
+   that night is not booked, to this day's first stop, with time and distance from OSRM（「從雷克雅維克出發，
+   約 2 小時（122 公里）到第一站 Hraunfossar」）. That is the day's departure drive. Round time to 5 minutes
+   under an hour, to the quarter hour above it. Day 1 starts from KEF.
 2. **What the day is about**: its character and highlights（冰河潟湖日、冰川日、全程車程最長的一天）,
    plus a choice that spans several stops（「全去排不下，要取捨」）or a time that sets the day's pace
    （「08:00 出發才趕得上 14:45 那團」）.
@@ -128,10 +127,16 @@ re-check (road.is, ust.is, the operator's site).
 
 ## Lodging
 
-The trip never assumes where a night is spent, because the group picks lodging itself: no
-overnight towns in titles or notes, and `km`/`drive` count the day's path plus half of each
-adjacent departure drive. The day's last-stop popup links to a live search around it
+A booked night is the day's `stay: {name, lat, lng}` (the night of that day's `date`). The page shows
+it under the day's stops, pins it on the map and routes the evening and morning drives through it.
+The repo and site are public: no prices or booking references.
+
+Nights without `stay` assume no location, because the group picks lodging itself: no overnight towns
+in titles or notes, and the day's last-stop popup links to a live search around it
 ([map.md](map.md#stay-links)).
+
+`km`/`drive` count the day's path plus each adjacent departure drive: in full to or from a `stay`,
+half of it across an unbooked night.
 
 ## Why settled decisions hold
 
