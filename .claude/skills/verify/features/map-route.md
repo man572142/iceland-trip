@@ -6,7 +6,7 @@ The whole trip sits on one Leaflet map with daily lines and numbered pins; popup
 
 - `map-overview` shows pins at each day's last stop; the right panel starts as the empty prompt.
 - `map-stay` sends 住宿 to Booking with dates, party size and price cap, or to the booked place on a booked night. 加油 and 超市 stay on Google.
-- `map-booked` shows one list row per booked night and one square pin per booked place.
+- `map-booked` shows one list row per booked night and one house-shaped pin per booked place, labelled with its day numbers.
 - `map-roads` replaces straight lines with road geometry and caches it per segment.
 - `map-fuel` adds the distance and fuel line to a spot's popup.
 - `map-lines` hides lines with `路線` and keeps the pins.

@@ -752,12 +752,9 @@
     color:var(--on-aurora);border:1.5px solid rgba(7,10,15,.85);
     box-shadow:0 1px 4px rgba(0,0,0,.6);
   }
-  .stay-pin{
-    display:grid;place-items:center;width:22px;height:22px;border-radius:5px;
-    background:var(--surface-2);color:#fff;border:2px solid #fff;
-    box-shadow:0 1px 4px rgba(0,0,0,.6);
-  }
-  .stay-pin .ico{--ico:13px}
+  /* 住宿：房子形狀，每晚一格、用那天的顏色和 Day 號 */
+  .stay-pin{display:block;overflow:visible;filter:drop-shadow(0 1px 3px rgba(0,0,0,.7))}
+  .stay-pin text{font-size:11px;font-weight:700;fill:var(--on-aurora);text-anchor:middle}
   .leaflet-popup-content-wrapper,.leaflet-popup-tip{
     background:rgba(17,25,37,.48);color:var(--text-2);
     border:1px solid rgba(90,115,150,.45);box-shadow:var(--shadow-2);
@@ -2262,24 +2259,37 @@ function spotPopup(s, night){
     <span class="pop-links">${nearLinks(s, 12, night)}</span>`;
 }
 
+// 房子底邊中點對在住宿位置上，才不會蓋住附近的 Day 圖釘
+function stayIcon(idx){
+  const cell = idx.length > 1 ? 18 : 26, w = cell*idx.length, h = 30;
+  const house = `M${w/2} 1L${w-1} 11V${h-1}H1V11Z`, clip = 'stayClip' + idx[0];
+  return L.divIcon({className:'', iconSize:[w,h], iconAnchor:[w/2,h], popupAnchor:[0,-h],
+    html:`<svg class="stay-pin" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+      <clipPath id="${clip}"><path d="${house}"/></clipPath>
+      <g clip-path="url(#${clip})">${idx.map((i,k) =>
+        `<rect x="${k*cell}" width="${cell}" height="${h}" fill="${dayColor(i)}"/>`).join('')}</g>
+      <path d="${house}" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+      ${idx.map((i,k) => `<text x="${(k+.5)*cell}" y="23">${DAYS[i].n}</text>`).join('')}
+    </svg>`});
+}
+
 // 連住幾晚只畫一個圖釘
 function drawStays(){
   const stays = new Map();
   DAYS.forEach((day, i)=>{
     if(!day.stay) return;
-    const x = stays.get(day.stay.name) || {st:day.stay, nights:[], i};
-    x.nights.push(mmdd(day.date));
+    const x = stays.get(day.stay.name) || {st:day.stay, idx:[]};
+    x.idx.push(i);
     stays.set(day.stay.name, x);
   });
-  stays.forEach(({st, nights, i})=>{
+  stays.forEach(({st, idx})=>{
     MARKERS.set(st, L.marker([st.lat, st.lng], {
       zIndexOffset:500,
       title:`住宿 ${st.name}`,
-      icon:L.divIcon({className:'', iconSize:[22,22], iconAnchor:[11,11],
-        html:`<span class="stay-pin">${icon('i-home')}</span>`})
+      icon:stayIcon(idx)
     }).addTo(rmap).bindPopup(`<span class="pop-h">${esc(st.name)}</span>
-      <span class="pop-zh">住宿 · ${nights.join('、')} 晚</span>
-      <span class="pop-links">${nearLinks(st, 12, i)}</span>`));
+      <span class="pop-zh">住宿 · ${idx.map(i => `DAY ${DAYS[i].n}（${mmdd(DAYS[i].date)} 晚）`).join('、')}</span>
+      <span class="pop-links">${nearLinks(st, 12, idx[0])}</span>`));
   });
 }
 
