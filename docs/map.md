@@ -9,7 +9,7 @@ and opens that spot's popup, so the whole route stays on screen. If Leaflet neve
 placeholder message stays. Google Maps appears only as outbound links.
 
 The route lives here because a `maps/dir/` URL caps at 10 stops: one coloured polyline per day,
-a dashed segment for each departure drive (previous day's last stop to this day's first stop, driven that morning, so in this day's colour), a numbered pin at every day's last stop. A booked night (`stay`) splits that segment at the lodging, which gets its own square pin.
+a dashed segment for each departure drive (previous day's last stop to this day's first stop, driven that morning, so in this day's colour), a numbered pin at every day's last stop. A booked night (`stay`) splits that segment at the lodging, which gets a house-shaped pin: one cell per night, in that day's colour and labelled with its number.
 
 - Lines sit in their own layer group, so 「路線」 hides them and keeps the pins.
 - With no spot selected the right panel shows the empty prompt and the map fits the whole trip

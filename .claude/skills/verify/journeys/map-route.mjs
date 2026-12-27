@@ -58,6 +58,8 @@ export default async function(t){
     const stays = await page.evaluate(() => DAYS.flatMap(d => d.stay ? [d.stay.name] : []));
     t.eq(await page.locator('#dayList .stay-row').count(), stays.length, 'one row per booked night');
     t.eq(await page.locator('.stay-pin').count(), new Set(stays).size, 'one pin per booked place');
+    const nights = await page.evaluate(() => DAYS.filter(d => d.stay).map(d => String(d.n)));
+    t.eq((await page.locator('.stay-pin text').allTextContents()).sort().join(), nights.sort().join(), 'pins carry the day numbers');
   });
 
   await t.step('roads arrive from OSRM and replace the straight lines', async () => {
