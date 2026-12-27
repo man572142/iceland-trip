@@ -34,12 +34,13 @@
 
 再到半島南岸：
 
+- Gerðuberg 玄武岩柱崖（54 號公路轉礫石支線，來回約 4 公里）
 - Ytri-Tunga 海豹灘（海豹最佳期是 6–8 月的退潮時段，5 月初數量沒有資料）
 - Búðakirkja 黑教堂
 
 住宿：Stöð Guesthouse and apartments（Grundarfjörður）。
 
-全天約 289 公里、淨車程 4.7 小時。附近還有：Gerðuberg、Rauðfeldsgjá、Víðgelmir。
+全天約 293 公里、淨車程 4.9 小時。附近還有：Rauðfeldsgjá、Víðgelmir。
 
 ---
 

@@ -47,6 +47,12 @@ When it fires:
 2. Otherwise add `via:[[lat,lng],…]` to that stop. The points are inserted before it in the query
    (`segments()`), pinning the line to the paved road. On a day's first stop they shape the dashed departure drive instead.
 
+## Restricted gravel spurs
+
+OSRM crawls at about 5 km/h on a road tagged with restricted access, such as the spur to Gerðuberg
+(Day 2): the legs on both sides read far too long. Day 2's `drive` counts that detour as about 0.2 h
+instead, so removing or moving the spot means taking off 0.2 h, not OSRM's difference.
+
 ## Photos
 
 Fetched live at page view by `loadPhotos()` from Wikimedia (no key), never stored in the repo.
